@@ -42,7 +42,7 @@ Changed your bedsheets 3 weeks ago? That's not a failure. That's just informatio
 
 ## Privacy
 
-Your data stays on your device. There is no server, no database, no analytics, no tracking. The app runs entirely in your browser. Export gives you a JSON file — that's the only way data leaves.
+Your data stays on your device. There is no server and no database. Page visits are counted with GoatCounter (no cookies); nothing you type is sent. The app runs entirely in your browser. Export gives you a JSON file — that's the only way data leaves.
 
 ## Built with
 

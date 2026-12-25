@@ -39,18 +39,17 @@ export function useItems() {
   }, [])
 
   const logItem = useCallback((id) => {
-    let previousLogs = null
+    const previousLogs = items.find((item) => item.id === id)?.logs
     setItems((prev) => {
       const idx = prev.findIndex((item) => item.id === id)
       if (idx === -1) return prev
-      previousLogs = [...prev[idx].logs]
       const updated = { ...prev[idx], logs: [Date.now(), ...prev[idx].logs] }
       const next = [...prev]
       next.splice(idx, 1)
       return [updated, ...next]
     })
     return previousLogs
-  }, [])
+  }, [items])
 
   const undoLog = useCallback((id, previousLogs) => {
     setItems((prev) =>
@@ -61,13 +60,10 @@ export function useItems() {
   }, [])
 
   const deleteItem = useCallback((id) => {
-    let deleted = null
-    setItems((prev) => {
-      deleted = prev.find((item) => item.id === id)
-      return prev.filter((item) => item.id !== id)
-    })
+    const deleted = items.find((item) => item.id === id)
+    setItems((prev) => prev.filter((item) => item.id !== id))
     return deleted
-  }, [])
+  }, [items])
 
   const undoDelete = useCallback((item, index) => {
     setItems((prev) => {
