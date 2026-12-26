@@ -3,8 +3,8 @@ import { registerSW } from 'virtual:pwa-register'
 
 export function useServiceWorker() {
   useEffect(() => {
-    registerSW({
-      onNeedRefresh(update) {
+    const update = registerSW({
+      onNeedRefresh() {
         update(true)
       },
     })
